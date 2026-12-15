@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mabit website concept</title>
+<meta name="claude:search" content="A concept website for a boutique hotel on the Red Sea in El Gouna, Egypt, built as a sales demo. Visitors scroll through a full-screen cinematic story with a letter-mask hero, parallax architecture renders, stacked room cards, a day-to-night colour shift, offers and a WhatsApp booking drawer. Terracotta clay, plum and sea-turquoise palette, like an award-winning luxury hotel landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@300;400;500;600&family=Reem+Kufi:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --clay:#b4552e;--clay-d:#7f3519;--sand:#ecdfcd;--sand-2:#e2d0b8;
+  --plum:#2e1226;--plum-2:#55233f;--sea:#3cc6b8;--ink:#2a160f;--paper:#f6efe5;
+  --disp:"Italiana",Georgia,serif;--body:"Manrope",system-ui,sans-serif;--ar:"Reem Kufi",sans-serif;
+  --pad:clamp(18px,4vw,56px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.02;margin:0;letter-spacing:.01em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;text-decoration:none;font-weight:500;font-size:15px;cursor:pointer;transition:background .35s,color .35s,transform .35s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--clay);border-color:var(--clay);color:#fff}
+.btn.solid:hover{background:var(--clay-d);border-color:var(--clay-d)}
+.btn.sea{background:var(--sea);border-color:var(--sea);color:#082623}
+.btn.light{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+.kicker{font-size:14px;letter-spacing:.02em;opacity:.8}
+
+/* demo ribbon */
+.ribbon{position:relative;z-index:60;background:var(--plum);color:#f3e6d8;font-size:13px;text-align:center;padding:7px 12px}
+.ribbon b{color:var(--sea);font-weight:600}
+
+/* preloader */
+.loader{position:fixed;inset:0;z-index:100;background:var(--plum);color:var(--sand);display:grid;place-items:center;transition:transform 1.1s cubic-bezier(.76,0,.24,1)}
+.loader.done{transform:translateY(-100%)}
+.loader .ar{font-family:var(--ar);font-size:clamp(80px,16vw,200px);line-height:1;color:var(--clay)}
+.loader .n{position:absolute;bottom:28px;right:var(--pad);font-family:var(--disp);font-size:48px}
+.loader .t{position:absolute;bottom:40px;left:var(--pad);font-size:14px;opacity:.7}
+
+/* nav */
+.nav{position:fixed;top:44px;left:50%;transform:translateX(-50%);z-index:50;width:min(1240px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(46,18,38,.42);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px);color:#fff;transition:top .4s}
+.nav.up{top:12px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.logo b{font-family:var(--disp);font-weight:400;font-size:26px;letter-spacing:.12em}
+.logo span{font-family:var(--ar);font-size:18px;color:var(--sea)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav ul a{text-decoration:none;opacity:.85}.nav ul a:hover{opacity:1}
+.nav .acts{display:flex;gap:8px}
+.nav .btn{min-height:44px;padding:0 20px;border-color:rgba(255,255,255,.4)}
+@media(max-width:960px){.nav ul{display:none}}
+@media(max-width:560px){.nav .wa-top{display:none}.logo span{display:none}}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;color:#fff}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.35)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,18,38,.15),rgba(46,18,38,0) 40%,rgba(46,18,38,.65));opacity:0}
+.mask{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 52%}
+.mask text{font-family:var(--disp);font-size:330px;letter-spacing:18px}
+.hero .over{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:120px var(--pad) 40px;pointer-events:none;color:var(--sand)}
+.hero .over .top{display:flex;justify-content:space-between;font-size:14px}
+.hero .over .top .ar{font-family:var(--ar);font-size:22px;color:var(--paper)}
+.hero .copy{position:absolute;left:0;right:0;bottom:0;padding:0 var(--pad) clamp(110px,14vh,150px);opacity:0;transform:translateY(40px)}
+.hero .copy h1{font-size:clamp(46px,8.4vw,132px);max-width:11ch}
+.hero .copy p{max-width:46ch;font-size:17px;margin:18px 0 26px;opacity:.9}
+.hero .copy .row{display:flex;flex-wrap:wrap;gap:12px}
+.scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:13px;color:var(--sand);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollcue i{width:1px;height:40px;background:currentColor;animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* marquee */
+.marq{background:var(--clay);color:var(--paper);overflow:hidden;white-space:nowrap;padding:18px 0;font-family:var(--disp);font-size:clamp(28px,4vw,52px)}
+.marq div{display:inline-flex;gap:48px;animation:mq 38s linear infinite;padding-right:48px}
+.marq span{display:inline-flex;align-items:center;gap:48px}
+.marq span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--sea)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* manifesto */
+.story{position:relative;padding:clamp(90px,14vw,190px) 0;background:var(--sand) url(img/sand.jpg) center/cover;}
+.story::before{content:"";position:absolute;inset:0;background:rgba(236,223,205,.72)}
+.story .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,5vw,80px);align-items:start}
+.story .ar{font-family:var(--ar);font-size:clamp(110px,15vw,230px);line-height:.9;color:var(--clay);position:sticky;top:120px}
+.story .ar small{display:block;font-family:var(--body);font-size:14px;color:var(--ink);margin-top:18px;line-height:1.5;max-width:22ch}
+.story p.big{font-family:var(--disp);font-size:clamp(32px,4.3vw,64px);line-height:1.12;margin:0}
+.story p.big .w{opacity:.14;transition:opacity .2s}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(48px,7vw,90px);border-top:1px solid rgba(42,22,15,.25);padding-top:28px}
+.facts b{display:block;font-family:var(--disp);font-size:clamp(34px,4vw,56px);font-weight:400;color:var(--clay-d);line-height:1}
+.facts span{font-size:15px}
+@media(max-width:760px){.story .wrap{grid-template-columns:1fr}.story .ar{position:static}.facts{grid-template-columns:1fr}}
+
+/* gallery */
+.gal{background:var(--clay);color:var(--paper);overflow:hidden}
+.gal .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding:clamp(70px,9vw,120px) var(--pad) 40px}
+.gal h2{font-size:clamp(40px,6.4vw,100px);max-width:12ch}
+.gal .head p{max-width:38ch;margin:0}
+.track{display:flex;gap:clamp(14px,2vw,28px);padding:0 var(--pad) clamp(70px,9vw,110px);width:max-content}
+.panel{flex:none;position:relative;height:min(66vh,640px);overflow:hidden;border-radius:4px}
+.panel.w{width:min(78vw,980px)}.panel.t{width:min(64vw,440px)}
+.panel img{position:absolute;inset:0 -8%;width:116%;height:100%;object-fit:cover}
+.panel figcaption{position:absolute;left:18px;bottom:16px;right:18px;font-size:14px;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.panel figcaption b{font-family:var(--disp);font-weight:400;font-size:28px;display:block}
+.endcard{flex:none;width:min(70vw,420px);display:flex;flex-direction:column;justify-content:end;gap:18px;padding-bottom:10px}
+.endcard p{font-family:var(--disp);font-size:clamp(30px,3vw,42px);line-height:1.1;margin:0}
+@media(min-width:761px){.gal{height:100vh;display:flex;flex-direction:column}.gal .head{padding:118px var(--pad) 26px}.gal h2{font-size:clamp(40px,4.6vw,72px);max-width:16ch}.gal .tw{flex:1;min-height:0}.track{height:100%;padding-bottom:36px}.panel{height:100%}}
+@media(max-width:760px){.gal .tw{overflow-x:auto;scroll-snap-type:x mandatory}.panel{scroll-snap-align:start}.panel{height:58vh}}
+
+/* rooms */
+.rooms-intro{background:var(--plum);color:var(--paper);padding:clamp(90px,12vw,160px) 0 clamp(50px,7vw,90px)}
+.rooms-intro .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.rooms-intro h2{font-size:clamp(44px,7vw,112px)}
+.rooms-intro p{max-width:40ch;margin:0;opacity:.85}
+.room{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:var(--plum);color:var(--paper);overflow:hidden}
+.room:nth-child(even){background:#3a1730}
+.room .ph{position:relative;overflow:hidden}
+.room .ph img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover}
+.room .ph .no{position:absolute;top:110px;left:var(--pad);font-family:var(--disp);font-size:clamp(70px,10vw,150px);line-height:1;color:var(--paper);opacity:.9;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.room .info{display:flex;flex-direction:column;justify-content:center;gap:20px;padding:110px clamp(22px,4vw,64px) 110px}
+.room .info .ar{font-family:var(--ar);color:var(--sea);font-size:22px}
+.room h3{font-size:clamp(40px,4.6vw,76px)}
+.room .info p{margin:0;max-width:40ch;opacity:.85}
+.room ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.room li{border:1px solid rgba(246,239,229,.28);border-radius:999px;padding:6px 14px;font-size:14px}
+.room .price{display:flex;align-items:baseline;gap:10px}
+.room .price b{font-family:var(--disp);font-weight:400;font-size:50px;color:var(--sand)}
+.room .inset{width:min(220px,40%);aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.room .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.room .dim{position:absolute;inset:0;background:#120610;opacity:0;pointer-events:none}
+.ratenote{background:#3a1730;color:#d9c8bb;font-size:13px;text-align:center;padding:16px var(--pad);position:relative;z-index:2}
+@media(max-width:860px){.room{position:relative;height:auto;grid-template-columns:1fr;grid-template-rows:auto auto}.room .ph{height:62vh}.room .ph .no{top:96px}.room .info{padding:22px var(--pad) 28px;justify-content:start;gap:12px}.room .inset{display:none}.room h3{font-size:40px}.room .price b{font-size:38px}.room .info p{font-size:15px}}
+
+/* perks */
+.perks{background:var(--paper);padding:clamp(70px,9vw,120px) 0}
+.perks h2{font-size:clamp(38px,5.2vw,80px);max-width:14ch}
+.perks .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:48px;background:rgba(42,22,15,.12)}
+.perks .grid div{background:var(--paper);padding:26px 22px 30px}
+.perks .grid svg{width:34px;height:34px;color:var(--clay)}
+.perks .grid h4{margin:16px 0 6px;font-size:19px;font-weight:600}
+.perks .grid p{margin:0;font-size:15px;opacity:.8}
+@media(max-width:900px){.perks .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.perks .grid{grid-template-columns:1fr}}
+
+/* day & night */
+.dn{background:var(--sand);color:var(--ink);padding:clamp(90px,12vw,170px) 0;position:relative}
+.dn h2{font-size:clamp(46px,8vw,128px)}
+.dn .lede{max-width:44ch;font-size:18px;margin:20px 0 0}
+.xp{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid currentColor}
+.xp li{border-bottom:1px solid currentColor;display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:20px;padding:26px 0;cursor:default}
+.xp li .t{font-family:var(--disp);font-size:clamp(30px,4vw,62px);line-height:1;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.xp li:hover .t{transform:translateX(14px)}
+.xp li .when{font-size:14px;opacity:.7}
+.xp li p{margin:0;font-size:15px;opacity:.85}
+.xp li .mob{display:none}
+.xp li .go{width:44px;height:44px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center}
+.nighthead{margin-top:clamp(120px,16vw,220px)}
+.floatimg{position:fixed;left:0;top:0;width:300px;aspect-ratio:3/4;pointer-events:none;z-index:40;overflow:hidden;border-radius:4px;opacity:0;transform:scale(.6)}
+.floatimg img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.xp li{grid-template-columns:minmax(0,1fr);gap:10px}.xp li .when,.xp li .go{display:none}.xp li .mob{display:block;aspect-ratio:16/10;width:100%;object-fit:cover;border-radius:4px}}
+
+/* offers */
+.offers{background:var(--clay);color:var(--paper);padding:clamp(80px,10vw,140px) 0}
+.offers .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.offers h2{font-size:clamp(42px,6.4vw,100px)}
+.offers .ctrl{display:flex;gap:8px}
+.offers .ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;font-size:20px}
+.oscroll{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:44px var(--pad) 10px;scrollbar-width:none}
+.oscroll::-webkit-scrollbar{display:none}
+.offer{flex:none;width:min(84vw,460px);scroll-snap-align:start;background:var(--paper);color:var(--ink);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.offer .im{height:260px;overflow:hidden}
+.offer .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.offer:hover .im img{transform:scale(1.07)}
+.offer .bd{padding:24px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.offer .tag{align-self:start;background:var(--plum);color:var(--sand);font-size:13px;border-radius:999px;padding:4px 12px}
+.offer h3{font-size:40px}
+.offer p{margin:0;font-size:15px;opacity:.85;flex:1}
+.offer .btn{align-self:start}
+
+/* reviews */
+.rev{background:var(--paper);padding:clamp(80px,10vw,140px) 0}
+.rev .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(30px,5vw,80px);align-items:start}
+.rev h2{font-size:clamp(38px,5vw,76px)}
+.rev .score{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.rev .score div{font-size:14px}
+.rev .score b{display:block;font-family:var(--disp);font-weight:400;font-size:44px;color:var(--clay-d);line-height:1}
+.rcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rcard{border:1px solid rgba(42,22,15,.16);border-radius:4px;padding:22px;display:flex;flex-direction:column;gap:12px;background:#fff8ef}
+.rcard .st{color:var(--clay);letter-spacing:3px}
+.rcard .ln{height:10px;border-radius:5px;background:linear-gradient(90deg,#ead9c6,#f3e7d8,#ead9c6);background-size:200% 100%;animation:sh 2.4s infinite linear}
+.rcard .ln.s{width:62%}
+.rcard .src{font-size:13px;opacity:.7;margin-top:6px}
+@keyframes sh{to{background-position:-200% 0}}
+.rnote{grid-column:1/-1;font-size:13px;opacity:.7;margin:4px 0 0}
+@media(max-width:860px){.rev .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.rcards{grid-template-columns:1fr}}
+
+/* location */
+.loc{background:var(--sand-2);padding:clamp(80px,10vw,140px) 0}
+.loc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(30px,5vw,80px);align-items:center}
+.loc h2{font-size:clamp(38px,5vw,76px)}
+.loc ol{list-style:none;padding:0;margin:30px 0 0}
+.loc li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(42,22,15,.2);padding:14px 0}
+.loc li b{font-weight:600}
+.map{width:100%;height:auto;background:#3cc6b8;border-radius:4px}
+.map .lbl{font:500 15px var(--body);fill:var(--ink)}
+.map .lbl.w{fill:#082623}
+.loc small{display:block;font-size:13px;opacity:.7;margin-top:10px}
+@media(max-width:860px){.loc .wrap{grid-template-columns:1fr}}
+
+/* final */
+.final{position:relative;height:110vh;min-height:640px;overflow:hidden;color:var(--paper);display:grid;place-items:center;text-align:center}
+.final img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover}
+.final::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,18,38,.35),rgba(46,18,38,.82))}
+.final .in{position:relative;z-index:2;padding:0 var(--pad)}
+.final .ar{font-family:var(--ar);font-size:clamp(30px,4vw,48px);color:var(--sea)}
+.final h2{font-size:clamp(64px,13vw,220px);margin:6px 0 24px}
+.final .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+footer{background:var(--plum);color:#d9c8bb;padding:60px 0 120px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer .logo b{font-size:40px;color:var(--paper)}
+footer h5{margin:0 0 10px;font-size:14px;color:var(--paper);font-weight:600}
+footer p{margin:0 0 6px}
+footer .credit{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:20px;opacity:.8}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+/* booking bar */
+.bbar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:45;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(246,239,229,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(46,18,38,.25);transition:transform .6s cubic-bezier(.2,.7,.2,1);width:max-content;max-width:calc(100% - 20px)}
+.bbar.on{transform:translate(-50%,0)}
+.bbar .f{display:flex;flex-direction:column;padding:4px 18px;border-right:1px solid rgba(42,22,15,.15);font-size:12px;color:#6d5446;cursor:pointer;background:none;border-top:0;border-bottom:0;border-left:0;text-align:left}
+.bbar .f b{font-size:15px;color:var(--ink);font-weight:600}
+.bbar .btn{min-height:48px}
+.bbar .wa{width:48px;padding:0;justify-content:center;background:var(--sea);border-color:var(--sea);color:#082623}
+@media(max-width:700px){.bbar .f{display:none}.bbar{width:calc(100% - 20px)}.bbar .btn.solid{flex:1;justify-content:center}}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(18,6,16,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--paper);z-index:81;transform:translateX(100%);transition:transform .6s cubic-bezier(.76,0,.24,1);display:flex;flex-direction:column;overflow-y:auto}
+.drawer.on{transform:none}
+.drawer .dh{position:relative;height:200px;flex:none}
+.drawer .dh img{width:100%;height:100%;object-fit:cover}
+.drawer .dh button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);cursor:pointer;font-size:20px}
+.drawer form{padding:26px 26px 34px;display:grid;gap:14px}
+.drawer h3{font-size:42px}
+.drawer label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.drawer input,.drawer select{min-height:48px;border:1px solid rgba(42,22,15,.25);border-radius:6px;padding:0 12px;background:#fff;font-size:16px;color:var(--ink)}
+.drawer .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drawer .perkline{font-size:14px;background:#f0e2d0;border-radius:6px;padding:12px 14px}
+.drawer .perkline b{color:var(--clay-d)}
+.drawer .btn{justify-content:center}
+.drawer .note{font-size:13px;opacity:.7;margin:0}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--sea);z-index:90;pointer-events:none;display:grid;place-items:center;font-size:12px;font-weight:600;color:#082623;transition:width .35s,height .35s,margin .35s;mix-blend-mode:normal}
+.cur span{opacity:0;transition:opacity .2s}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px}
+.cur.big span{opacity:1}
+@media(pointer:coarse){.cur{display:none}}
+
+.rv{opacity:0;transform:translateY(40px)}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv,.hero .copy{opacity:1!important;transform:none!important}
+  .hero .bg{transform:none}
+  .mask{display:none}
+  .story p.big .w{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Website concept by <b>ZMaxMedia</b> for Mabit Boutique Hotel. This is a demo, not the hotel's live site.</div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ar">مبيت</div>
+  <div class="t">Mabit · El Gouna · Red Sea</div>
+  <div class="n" id="ln">0</div>
+</div>
+
+<nav class="nav" id="nav">
+  <a class="logo" href="#top" data-go><b>MABIT</b><span>مبيت</span></a>
+  <ul>
+    <li><a href="#story" data-go>The place</a></li>
+    <li><a href="#rooms" data-go>Rooms</a></li>
+    <li><a href="#days" data-go>Day &amp; night</a></li>
+    <li><a href="#offers" data-go>Offers</a></li>
+    <li><a href="#location" data-go>Location</a></li>
+  </ul>
+  <div class="acts">
+    <a class="btn wa-top" href="#" data-wa>WhatsApp</a>
+    <button class="btn solid" data-book>Book direct</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img class="bg" src="img/hero.jpg" alt="Presidential suite of Mabit with private pool, clay walls and palms">
+  <div class="shade"></div>
+  <svg class="mask" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" overflow="visible" aria-hidden="true">
+    <defs><mask id="m" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="7600" height="6900"><rect x="-3000" y="-3000" width="7600" height="6900" fill="#fff"/><text x="800" y="560" text-anchor="middle" fill="#000" stroke="#000" stroke-width="9" stroke-linejoin="round">MABIT</text></mask></defs>
+    <rect x="-3000" y="-3000" width="7600" height="6900" fill="#b4552e" mask="url(#m)"/>
+  </svg>
+  <div class="over">
+    <div class="top"><span>Boutique hotel · El Gouna, Red Sea</span><span class="ar">مبيت</span></div>
+  </div>
+  <div class="copy">
+    <h1>Where the Red Sea day ends</h1>
+    <p>Clay-walled suites, private pools and a garden of cactus and palm, minutes from El Gouna's kite lagoon. Mabit is Arabic for the place you spend the night.</p>
+    <div class="row">
+      <button class="btn solid" data-book>Check availability</button>
+      <a class="btn" href="#rooms" data-go>Explore the rooms</a>
+    </div>
+  </div>
+  <div class="scrollcue" id="cue">Scroll<i></i></div>
+</header>
+
+<div class="marq" aria-hidden="true"><div><span>Clay walls</span><span>Private pools</span><span>Kite lagoon</span><span>Slow breakfasts</span><span>Desert garden</span><span>Red Sea nights</span><span>Clay walls</span><span>Private pools</span><span>Kite lagoon</span><span>Slow breakfasts</span><span>Desert garden</span><span>Red Sea nights</span></div></div>
+
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="ar">مبيت<small>Mabit (ma·beet): the place where a traveller rests for the night.</small></div>
+    <div>
+      <p class="big" id="manifesto">El Gouna gives you the wind, the water and the sun. We give you somewhere to come back to: hand-finished clay rooms that stay cool at noon, a plum door that's yours alone, a deck where the day turns pink, and the kind of quiet you only notice when you finally sleep.</p>
+      <div class="facts">
+        <div class="rv"><b>30 min</b><span>from Hurghada International Airport</span></div>
+        <div class="rv"><b>On foot</b><span>to the kite lagoon and the beach</span></div>
+        <div class="rv"><b>8 types</b><span>of room, up to a Presidential Suite with its own pool</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gal" id="place">
+  <div class="head">
+    <h2>Built from the earth, finished by hand</h2>
+    <p>Rammed-earth tones, timber pergolas and woven screens. Every room opens to a deck and a private slice of garden.</p>
+  </div>
+  <div class="tw"><div class="track" id="track">
+    <figure class="panel w" data-cursor="Drag"><img src="img/facade.jpg" alt="Two-storey clay facade with timber screens"><figcaption><b>The courtyard</b>Two storeys of clay around a shaded garden</figcaption></figure>
+    <figure class="panel t"><img src="img/m1.jpg" alt="Terracotta entrance with brick lattice"><figcaption><b>Arrival</b>Brick lattice and lantern light</figcaption></figure>
+    <figure class="panel t"><img src="img/m3.jpg" alt="Clay walls and planted terraces"><figcaption><b>Terraces</b>Planted with desert natives</figcaption></figure>
+    <figure class="panel w"><img src="img/doorlit.jpg" alt="Plum door on a clay wall lit at dusk"><figcaption><b>Your own door</b>Each room has a private entrance</figcaption></figure>
+    <figure class="panel t"><img src="img/m4.jpg" alt="Covered passage to a courtyard pool"><figcaption><b>The pool court</b>Shade first, then water</figcaption></figure>
+    <figure class="panel t"><img src="img/m7.jpg" alt="Woven golden ceiling detail"><figcaption><b>Woven light</b>Hand-made screens filter the sun</figcaption></figure>
+    <figure class="panel t"><img src="img/m6.jpg" alt="Desert garden with boulders and agave"><figcaption><b>Desert garden</b>Boulders, agave and olive</figcaption></figure>
+    <div class="endcard"><p>Eight ways to stay. One very good night's sleep.</p><a class="btn light" href="#rooms" data-go>See the rooms</a></div>
+  </div></div>
+</section>
+
+<section id="rooms">
+  <div class="rooms-intro"><div class="wrap">
+    <h2>Rooms &amp; suites</h2>
+    <p>From garden rooms for two to a Presidential Suite with its own pool. All with a deck, rain shower and the sea breeze.</p>
+  </div></div>
+  <div id="stack"></div>
+  <div class="ratenote">Rates shown are sample opening prices for this concept and will be set with the hotel before launch.</div>
+</section>
+
+<section class="perks">
+  <div class="wrap">
+    <h2 class="rv">Book direct, sleep better</h2>
+    <div class="grid" id="perks"></div>
+  </div>
+</section>
+
+<section class="dn" id="days">
+  <div class="wrap">
+    <span class="kicker">By day</span>
+    <h2>Salt, wind and sun</h2>
+    <p class="lede">Your days belong to the Red Sea. We'll set up the board, the boat and the breakfast.</p>
+    <ul class="xp" id="xpday"></ul>
+    <div class="nighthead">
+      <span class="kicker">By night</span>
+      <h2>Then the walls glow</h2>
+      <p class="lede">When the wind drops, the clay holds the day's warmth and the garden lights up.</p>
+    </div>
+    <ul class="xp" id="xpnight"></ul>
+  </div>
+</section>
+<div class="floatimg" id="fimg"><img alt="" id="fimgi"></div>
+
+<section class="offers" id="offers">
+  <div class="wrap top">
+    <h2>Opening offers</h2>
+    <div class="ctrl"><button id="op" aria-label="Previous offer">←</button><button id="on" aria-label="Next offer">→</button></div>
+  </div>
+  <div class="oscroll" id="oscroll"></div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="wrap">
+    <div>
+      <h2>Guests in their own words</h2>
+      <p>Verified reviews from Google and TripAdvisor, shown live on the site from the first guest onwards.</p>
+      <div class="score"><div><b>Google</b>rating, synced</div><div><b>TripAdvisor</b>rating, synced</div></div>
+    </div>
+    <div class="rcards" id="rcards"></div>
+  </div>
+</section>
+
+<section class="loc" id="location">
+  <div class="wrap">
+    <div>
+      <h2>On the quiet side of El Gouna</h2>
+      <ol>
+        <li><span>Kite lagoon &amp; beach</span><b>On foot</b></li>
+        <li><span>Downtown &amp; Abu Tig Marina</span><b>By tuk-tuk or boat bus</b></li>
+        <li><span>Hurghada Airport (HRG)</span><b>About 30 min</b></li>
+        <li><span>Cairo</span><b>1 hr flight or 5 hr drive</b></li>
+      </ol>
+      <div style="margin-top:28px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="#" data-wa>Ask for a transfer</a></div>
+    </div>
+    <div>
+      <svg class="map" viewBox="0 0 600 460" role="img" aria-label="Illustrative map of El Gouna showing Mabit near the kite lagoon">
+        <path d="M0 0H330C300 60 340 110 300 160C270 200 320 250 280 300C250 340 290 400 260 460H0Z" fill="#e2d0b8"/>
+        <path d="M330 0C300 60 340 110 300 160C270 200 320 250 280 300C250 340 290 400 260 460" fill="none" stroke="#f6efe5" stroke-width="6"/>
+        <ellipse cx="380" cy="110" rx="60" ry="34" fill="#7fe0d4"/>
+        <path d="M150 250c30-20 70-10 90 10s-10 50-50 50-70-40-40-60z" fill="#3cc6b8"/>
+        <path d="M180 360c20-14 50-8 64 6s-8 34-36 34-48-26-28-40z" fill="#3cc6b8"/>
+        <circle cx="290" cy="110" r="16" fill="#b4552e"/><circle cx="290" cy="110" r="32" fill="none" stroke="#b4552e" stroke-width="2"><animate attributeName="r" from="16" to="44" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" from="1" to="0" dur="2.2s" repeatCount="indefinite"/></circle>
+        <text class="lbl" x="150" y="104">Mabit</text>
+        <text class="lbl w" x="352" y="70">Kite lagoon</text>
+        <text class="lbl" x="120" y="236">Downtown</text>
+        <text class="lbl" x="130" y="420">Abu Tig Marina</text>
+        <text class="lbl w" x="420" y="300">Red Sea</text>
+        <path d="M60 440L20 455" stroke="#2a160f" stroke-width="2"/><text class="lbl" x="22" y="400">↓ Hurghada 30 min</text>
+      </svg>
+      <small>Illustrative map. The exact address is confirmed before launch.</small>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <img src="img/pres2.jpg" alt="" data-par>
+  <div class="in">
+    <div class="ar">أهلاً بيك في مبيت</div>
+    <h2>Stay the night</h2>
+    <div class="row">
+      <button class="btn solid" data-book>Book direct</button>
+      <a class="btn light" href="#" data-wa>Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#top" data-go><b>MABIT</b></a><p style="margin-top:10px">Boutique hotel · El Gouna, Red Sea, Egypt</p></div>
+    <div><h5>Stay</h5><p>Rooms &amp; suites</p><p>Opening offers</p><p>Gift a stay</p></div>
+    <div><h5>Talk to us</h5><p>WhatsApp concierge, 24/7</p><p>Instagram</p><p>Press &amp; partners</p></div>
+    <p class="credit">Concept website designed by ZMaxMedia as a proposal for Mabit Boutique Hotel. Imagery from the hotel's architectural renders and design moodboard. Contact details, rates and booking links are placeholders until launch.</p>
+  </div>
+</footer>
+
+<div class="bbar" id="bbar">
+  <button class="f" data-book><span>Check in</span><b id="bci">Add date</b></button>
+  <button class="f" data-book><span>Check out</span><b id="bco">Add date</b></button>
+  <button class="f" data-book><span>Guests</span><b>2 adults</b></button>
+  <button class="btn solid" data-book>Check availability</button>
+  <a class="btn wa" href="#" data-wa aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Book your stay" aria-hidden="true">
+  <div class="dh"><img src="img/suite.jpg" alt="" id="dimg"><button id="dclose" aria-label="Close">✕</button></div>
+  <form id="bform">
+    <h3>Your stay</h3>
+    <div class="two">
+      <label>Check in<input type="date" id="ci" required></label>
+      <label>Check out<input type="date" id="co" required></label>
+    </div>
+    <div class="two">
+      <label>Guests<select id="gu"><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option><option>2 adults, 2 children</option><option>3 adults</option><option>4 adults</option></select></label>
+      <label>Room<select id="rm"></select></label>
+    </div>
+    <label>Your name<input type="text" id="nm" autocomplete="name" placeholder="First and last name"></label>
+    <div class="perkline"><b>Direct-booking perks:</b> best rate, free late check-out and a welcome dinner for two on stays of 3 nights or more.</div>
+    <a class="btn sea" id="send" href="#" target="_blank" rel="noopener">Continue on WhatsApp</a>
+    <button class="btn" type="submit">Check availability</button>
+    <p class="note" id="fnote">Demo: on the live site this connects to the hotel's booking engine and WhatsApp line.</p>
+  </form>
+</aside>
+
+<div class="cur" id="cur"><span id="curt">View</span></div>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasG=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';
+
+const rooms=[
+ {k:'suite',ar:'جناح الطين',n:'Clay Suite',img:'suite.jpg',in:'suite2.jpg',d:'Our signature: a wide glass wall onto a private deck, a freestanding tub and a lounge corner made for long afternoons.',t:['Up to 3 guests','Private deck','Freestanding tub','Garden & sea glimpses'],p:240},
+ {k:'garden',ar:'غرفة الحديقة',n:'Garden Room',img:'garden.jpg',in:'garden2.jpg',d:'A calm room for two with its own planted terrace and woven-screen shade. Step out barefoot into the cactus garden.',t:['2 guests','Planted terrace','Rain shower','Kitchenette option'],p:180},
+ {k:'twin',ar:'غرف الفناء',n:'Courtyard Pair',img:'twin.jpg',in:'twin2.jpg',d:'Two connecting rooms around a shared garden court. Built for friends and families who want space and still want to share breakfast.',t:['Up to 4 guests','Connecting rooms','Shared court','Two decks'],p:320},
+ {k:'loft',ar:'الاستوديو',n:'Terrace Studio',img:'loft.jpg',in:'loft3.jpg',d:'Upstairs studios with a long terrace above the palms and sunset over the Red Sea mountains.',t:['2 guests','Upper-floor terrace','Sunset views','Daybed'],p:210},
+ {k:'pres',ar:'الجناح الرئاسي',n:'Presidential Pool Suite',img:'hero.jpg',in:'pres2.jpg',d:'One of a kind. A private pool, a walled sand garden, an open living room and complete privacy behind clay walls.',t:['Up to 4 guests','Private pool','Walled garden','Butler on WhatsApp'],p:520}
+];
+const perks=[
+ ['Best rate, always','Lower than any booking site, guaranteed.','M4 12l5 5L20 6'],
+ ['Late check-out','Keep your room until 4 pm, free.','M12 6v6l4 2M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z'],
+ ['WhatsApp concierge','Transfers, kite lessons, dinner tables: just message.','M4 4h16v12H7l-3 3z'],
+ ['Welcome dinner','For two, on stays of 3 nights or more.','M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-2 6 0 8v10']
+];
+const xpday=[
+ ['Kite lagoon','Flat, waist-deep water a short walk away. Lessons and gear arranged with certified local schools.','shore.jpg','7 am – 5 pm'],
+ ['Slow breakfast','Ful, baladi bread, figs and mint tea, served on your deck whenever you wake.','m5.jpg','Until noon'],
+ ['Pool court','Shaded loungers, cold hibiscus and a long swim between clay walls.','m4.jpg','All day']
+];
+const xpnight=[
+ ['Dinner in the garden','Grilled Red Sea fish and mezze under lanterns. Tables set on request.','doorlit.jpg','From 7 pm'],
+ ['Desert garden walk','The cactus garden lit low, with a guide to the plants and the stars above them.','m6.jpg','After sunset'],
+ ['Woven-light lounge','A drink under the hand-made ceiling while the clay gives back the day\'s heat.','m7.jpg','Until late']
+];
+const offers=[
+ ['Wind & Stay','3 nights plus a 6-hour kite course with a certified lagoon school, gear included.','From $690 for two','shore.jpg','Kite season'],
+ ['Opening season','Stay 4 nights, pay for 3. Book direct before opening day.','Save 25%','facade.jpg','Limited'],
+ ['Cairo escape','Thursday to Saturday, airport transfer and 4 pm check-out on Saturday.','From $420 for two','loft2.jpg','Weekends'],
+ ['Private pool honeymoon','The Presidential Suite, a sunset boat and a garden dinner for two.','From $1,690, 3 nights','pres2.jpg','For two']
+];
+
+/* render */
+$('#stack').innerHTML=rooms.map((r,i)=>`<article class="room" data-k="${r.k}">
+  <div class="ph"><img src="img/${r.img}" alt="${r.n} at Mabit" data-par loading="${i?'lazy':'eager'}"><span class="no">0${i+1}</span></div>
+  <div class="info">
+    <span class="ar">${r.ar}</span>
+    <h3>${r.n}</h3>
+    <p>${r.d}</p>
+    <ul>${r.t.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <img class="inset" src="img/${r.in}" alt="" loading="lazy">
+    <div class="price"><span>From</span><b>$${r.p}</b><span>/ night</span></div>
+    <div class="row"><button class="btn light" data-book="${r.k}">Book this room</button><a class="btn" href="#" data-wa="${r.n}">Ask on WhatsApp</a></div>
+  </div><div class="dim"></div></article>`).join('');
+$('#perks').innerHTML=perks.map(p=>`<div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${p[2]}"/></svg><h4>${p[0]}</h4><p>${p[1]}</p></div>`).join('');
+const xpHTML=a=>a.map((x,i)=>`<li data-img="img/${x[2]}"><span class="when">${x[3]}</span><span class="t">${x[0]}</span><p>${x[1]}</p><img class="mob" src="img/${x[2]}" alt="${x[0]}" loading="lazy"><span class="go">↗</span></li>`).join('');
+$('#xpday').innerHTML=xpHTML(xpday);$('#xpnight').innerHTML=xpHTML(xpnight);
+$('#oscroll').innerHTML=offers.map(o=>`<article class="offer"><div class="im"><img src="img/${o[3]}" alt="" loading="lazy"></div><div class="bd"><span class="tag">${o[4]}</span><h3>${o[0]}</h3><p>${o[1]}</p><b>${o[2]}</b><a class="btn solid" href="#" data-wa="${o[0]} offer">Claim on WhatsApp</a></div></article>`).join('');
+$('#rcards').innerHTML=[1,2,3,4].map(i=>`<div class="rcard"><span class="st">★★★★★</span><span class="ln"></span><span class="ln"></span><span class="ln s"></span><span class="src">Guest review · ${i%2?'Google':'TripAdvisor'}</span></div>`).join('')+'<p class="rnote">Layout preview. Cards fill with real, verified guest reviews after opening.</p>';
+$('#rm').innerHTML=rooms.map(r=>`<option value="${r.k}">${r.n}</option>`).join('');
+
+/* whatsapp links (number wired in at launch) */
+const waLink=t=>'https://wa.me/?text='+encodeURIComponent(t);
+$$('[data-wa]').forEach(a=>{const what=a.dataset.wa;a.href=waLink(what?`Hi Mabit, I'd like to know more about: ${what}`:'Hi Mabit, I\'d like to plan a stay.');a.target='_blank';a.rel='noopener'});
+
+/* drawer */
+const dr=$('#drawer'),sc=$('#scrim');
+const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const t0=new Date();t0.setDate(t0.getDate()+14);const t1=new Date(t0);t1.setDate(t1.getDate()+3);
+$('#ci').value=iso(t0);$('#co').value=iso(t1);$('#ci').min=iso(new Date());
+const upd=()=>{const ci=new Date($('#ci').value+'T12:00'),co=new Date($('#co').value+'T12:00');
+  if(!isNaN(ci))$('#bci').textContent=fmt(ci);if(!isNaN(co))$('#bco').textContent=fmt(co);
+  const r=rooms.find(x=>x.k===$('#rm').value);$('#dimg').src='img/'+r.img;
+  const n=Math.max(1,Math.round((co-ci)/864e5))||'';
+  $('#send').href=waLink(`Hi Mabit, I'd like to book the ${r.n}: ${$('#ci').value} to ${$('#co').value} (${n} nights), ${$('#gu').value}.${$('#nm').value?' Name: '+$('#nm').value+'.':''}`)};
+['ci','co','gu','rm','nm'].forEach(id=>$('#'+id).addEventListener('input',upd));upd();
+const open=k=>{if(k&&rooms.some(r=>r.k===k)){$('#rm').value=k}upd();dr.classList.add('on');sc.classList.add('on');dr.setAttribute('aria-hidden','false');lenis&&lenis.stop();setTimeout(()=>$('#ci').focus(),500)};
+const close=()=>{dr.classList.remove('on');sc.classList.remove('on');dr.setAttribute('aria-hidden','true');lenis&&lenis.start()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b){e.preventDefault();open(b.dataset.book)}});
+$('#dclose').onclick=close;sc.onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#bform').addEventListener('submit',e=>{e.preventDefault();$('#fnote').textContent='Demo only: on the live site this shows real-time availability and rates from the booking engine.'});
+
+/* offers arrows */
+const os=$('#oscroll');const step=()=>os.querySelector('.offer').offsetWidth+20;
+$('#on').onclick=()=>os.scrollBy({left:step(),behavior:'smooth'});$('#op').onclick=()=>os.scrollBy({left:-step(),behavior:'smooth'});
+os.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#on').click();if(e.key==='ArrowLeft')$('#op').click()});os.tabIndex=0;
+
+/* manifesto words */
+const mf=$('#manifesto');mf.innerHTML=mf.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+
+/* loader */
+const ld=$('#loader'),ln=$('#ln');const imgs=$$('img').filter(i=>i.loading!=='lazy'&&i.src);let c=0;
+const tick=()=>{c++;ln.textContent=Math.round(c/imgs.length*100)};
+const ready=Promise.all(imgs.map(i=>i.complete?(tick(),1):new Promise(r=>{i.onload=i.onerror=()=>{tick();r()}})));
+let lenis=null;
+Promise.race([ready,new Promise(r=>setTimeout(r,4500))]).then(()=>{ln.textContent='100';setTimeout(()=>{ld.classList.add('done');start()},250)});
+
+/* nav + bar */
+addEventListener('scroll',()=>{const y=scrollY;$('#nav').classList.toggle('up',y>40);$('#bbar').classList.toggle('on',y>innerHeight*.9&&!dr.classList.contains('on'))},{passive:true});
+
+function start(){
+  if(reduce||!hasG){$$('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});$$('.story .w').forEach(w=>w.style.opacity=1);$('.hero .copy').style.cssText='opacity:1;transform:none';$('.mask').style.display='none';hookAnchors();return}
+  gsap.registerPlugin(ScrollTrigger);
+  if(typeof Lenis!=='undefined'){lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  hookAnchors();
+
+  /* hero: mask zooms through the letters */
+  const ht=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=170%',pin:true,scrub:1}});
+  ht.to('.mask',{scale:9,ease:'power2.in',duration:1},0)
+    .to('.mask',{opacity:0,duration:.25},.75)
+    .to('.hero .bg',{scale:1,ease:'none',duration:1.2},0)
+    .to('.hero .over,#cue',{opacity:0,duration:.3},0)
+    .to('.hero .shade',{opacity:1,duration:.4},.7)
+    .to('.hero .copy',{opacity:1,y:0,duration:.4},.9);
+  gsap.from('.mask text',{opacity:0,y:40,duration:1.4,ease:'power3.out',delay:.2});
+
+  /* manifesto word reveal */
+  const ws=$$('.story .w');
+  ScrollTrigger.create({trigger:'#manifesto',start:'top 80%',end:'bottom 45%',scrub:true,onUpdate:s=>{const n=Math.round(s.progress*ws.length);ws.forEach((w,i)=>w.style.opacity=i<n?1:.14)}});
+
+  /* reveals */
+  $$('.rv').forEach(e=>gsap.to(e,{opacity:1,y:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%'}}));
+  ['.gal h2','.rooms-intro h2','.dn h2','.offers h2','.rev h2','.loc h2','.final h2'].forEach(s=>$$(s).forEach(h=>gsap.from(h,{yPercent:40,opacity:0,duration:1.3,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 90%'}})));
+
+  /* horizontal gallery (desktop) */
+  ScrollTrigger.matchMedia({
+    '(min-width:761px)':()=>{
+      const tr=$('#track');const dist=()=>tr.scrollWidth-innerWidth;
+      const tw=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.gal',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
+      $$('.panel img').forEach(im=>gsap.fromTo(im,{xPercent:-6},{xPercent:6,ease:'none',scrollTrigger:{trigger:im.parentNode,containerAnimation:tw,start:'left right',end:'right left',scrub:true}}));
+    }
+  });
+
+  /* rooms: parallax + stacking dim */
+  const rs=$$('.room');
+  rs.forEach((r,i)=>{
+    gsap.fromTo($('.ph img',r),{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:r,start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.from($$('.info > *',r),{y:30,opacity:0,stagger:.06,duration:.9,ease:'power3.out',scrollTrigger:{trigger:r,start:'top 60%'}});
+    if(rs[i+1]&&innerWidth>860){gsap.to(r,{scale:.92,ease:'none',scrollTrigger:{trigger:rs[i+1],start:'top bottom',end:'top top',scrub:true}});
+      gsap.to($('.dim',r),{opacity:.6,ease:'none',scrollTrigger:{trigger:rs[i+1],start:'top bottom',end:'top top',scrub:true}})}
+  });
+
+  /* day → night colour shift */
+  gsap.to('.dn',{backgroundColor:'#2e1226',color:'#f6efe5',ease:'none',scrollTrigger:{trigger:'.nighthead',start:'top 95%',end:'top 35%',scrub:true}});
+
+  /* final parallax */
+  gsap.fromTo('.final img',{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:'.final',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('.offer',{y:80,opacity:0,stagger:.1,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#oscroll',start:'top 85%'}});
+  gsap.from('.rcard',{y:50,opacity:0,stagger:.08,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#rcards',start:'top 85%'}});
+
+  /* cursor + floating images (fine pointers only) */
+  if(matchMedia('(pointer:fine)').matches){
+    const cu=$('#cur'),qx=gsap.quickTo(cu,'x',{duration:.25}),qy=gsap.quickTo(cu,'y',{duration:.25});
+    const fi=$('#fimg'),fx=gsap.quickTo(fi,'x',{duration:.6,ease:'power3'}),fy=gsap.quickTo(fi,'y',{duration:.6,ease:'power3'});
+    addEventListener('mousemove',e=>{qx(e.clientX);qy(e.clientY);fx(e.clientX+30);fy(e.clientY-200)});
+    const big=(el,t)=>{el.addEventListener('mouseenter',()=>{$('#curt').textContent=t;cu.classList.add('big')});el.addEventListener('mouseleave',()=>cu.classList.remove('big'))};
+    $$('.panel').forEach(p=>big(p,'Scroll'));$$('.room .ph').forEach(p=>big(p,'Book'));$$('.offer .im').forEach(p=>big(p,'Offer'));
+    $$('.room .ph').forEach(p=>{p.style.cursor='pointer';p.addEventListener('click',()=>open(p.closest('.room').dataset.k))});
+    $$('.xp li').forEach(li=>{li.addEventListener('mouseenter',()=>{$('#fimgi').src=li.dataset.img;gsap.to(fi,{opacity:1,scale:1,duration:.5,ease:'power3.out'})});li.addEventListener('mouseleave',()=>gsap.to(fi,{opacity:0,scale:.6,duration:.4}))});
+  }
+  addEventListener('load',()=>ScrollTrigger.refresh());
+}
+function hookAnchors(){
+  $$('[data-go]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');const t=h&&h.length>1?$(h):null;e.preventDefault();
+    if(lenis){lenis.scrollTo(t||0,{offset:0,duration:1.6})}else{(t||document.body).scrollIntoView({behavior:reduce?'auto':'smooth'})}}));
+}
+}
+</script>
+</body>
+</html>
